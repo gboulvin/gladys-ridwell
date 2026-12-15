@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 
 - First version of the Ridwell integration (Ridwell cloud, United States): one device per account with the days until, date, categories and status of the next pickup.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, Open-Meteo weather example, and their scene trigger, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ridwell/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ridwell/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ridwell/releases/tag/v1.1.0
