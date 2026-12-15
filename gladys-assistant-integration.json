@@ -4,176 +4,411 @@
   "name": "Ridwell",
   "description": {
     "en": "Ridwell recycling and specialty waste pickups: upcoming pickups and categories",
-    "fr": "Intégration Ridwell pour Gladys Assistant.",
-    "de": "Ridwell-Integration für Gladys Assistant.",
-    "es": "Integración de Ridwell para Gladys Assistant."
+    "fr": "Collectes Ridwell de recyclage et déchets spéciaux : dates et catégories",
+    "de": "Ridwell-Abholungen für Recycling und Sonderabfall: Termine und Kategorien",
+    "es": "Recogidas Ridwell de reciclaje y residuos especiales: fechas y categorías"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ridwell:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ridwell/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your Ridwell account (the one used on ridwell.com). Then add your account from the Discovery tab.",
+        "fr": "Connectez-vous avec l’e-mail et le mot de passe de votre compte Ridwell (celui de ridwell.com). Ajoutez ensuite votre compte depuis l’onglet Découverte.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihres Ridwell-Kontos an (wie auf ridwell.com). Fügen Sie das Konto danach im Reiter Erkennung hinzu.",
+        "es": "Inicie sesión con el correo y la contraseña de su cuenta Ridwell (la de ridwell.com). Después añada su cuenta desde la pestaña Descubrimiento."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.ridwell.com",
+          "label": {
+            "en": "Ridwell website",
+            "fr": "Site de Ridwell",
+            "de": "Ridwell-Website",
+            "es": "Sitio de Ridwell"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "Email of your Ridwell account.",
+        "fr": "E-mail de votre compte Ridwell.",
+        "de": "E-Mail Ihres Ridwell-Kontos.",
+        "es": "Correo de su cuenta Ridwell."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.com",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.com"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of your Ridwell account.",
+        "fr": "Mot de passe de votre compte Ridwell.",
+        "de": "Passwort Ihres Ridwell-Kontos.",
+        "es": "Contraseña de su cuenta Ridwell."
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 300,
+      "max": 86400,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often Ridwell is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture de Ridwell, en secondes (5 minutes minimum).",
+        "de": "Wie oft Ridwell gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de lectura de Ridwell, en segundos (mínimo 5 minutos)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      }
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_pickup",
+      "label": {
+        "en": "New pickup announced",
+        "fr": "Nouvelle collecte annoncée",
+        "de": "Neue Abholung angekündigt",
+        "es": "Nueva recogida anunciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Ridwell announced a pickup that was not known before.",
+        "fr": "Ridwell a annoncé une collecte jusque-là inconnue.",
+        "de": "Ridwell hat eine bisher unbekannte Abholung angekündigt.",
+        "es": "Ridwell anunció una recogida desconocida hasta ahora."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Ridwell account",
+            "fr": "Compte Ridwell",
+            "de": "Ridwell-Konto",
+            "es": "Cuenta Ridwell"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "date",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Pickup date",
+            "fr": "Date de collecte",
+            "de": "Abholdatum",
+            "es": "Fecha de recogida"
+          }
+        },
+        {
+          "key": "days_until",
+          "type": "number",
+          "label": {
+            "en": "Days until pickup",
+            "fr": "Jours avant la collecte",
+            "de": "Tage bis zur Abholung",
+            "es": "Días hasta la recogida"
+          }
+        },
+        {
+          "key": "categories",
+          "type": "string",
+          "label": {
+            "en": "Categories",
+            "fr": "Catégories",
+            "de": "Kategorien",
+            "es": "Categorías"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pickup_tomorrow",
+      "label": {
+        "en": "Pickup tomorrow",
+        "fr": "Collecte demain",
+        "de": "Abholung morgen",
+        "es": "Recogida mañana"
+      },
+      "description": {
+        "en": "The next Ridwell pickup is tomorrow: time to prepare the bins.",
+        "fr": "La prochaine collecte Ridwell a lieu demain : temps de préparer les bacs.",
+        "de": "Die nächste Ridwell-Abholung ist morgen: Zeit, die Behälter vorzubereiten.",
+        "es": "La próxima recogida Ridwell es mañana: hora de preparar los contenedores."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Ridwell account",
+            "fr": "Compte Ridwell",
+            "de": "Ridwell-Konto",
+            "es": "Cuenta Ridwell"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Pickup date",
+            "fr": "Date de collecte",
+            "de": "Abholdatum",
+            "es": "Fecha de recogida"
+          }
+        },
+        {
+          "key": "days_until",
+          "type": "number",
+          "label": {
+            "en": "Days until pickup",
+            "fr": "Jours avant la collecte",
+            "de": "Tage bis zur Abholung",
+            "es": "Días hasta la recogida"
+          }
+        },
+        {
+          "key": "categories",
+          "type": "string",
+          "label": {
+            "en": "Categories",
+            "fr": "Catégories",
+            "de": "Kategorien",
+            "es": "Categorías"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
+      "key": "opt_in_next_pickup",
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Ridwell account",
+            "fr": "Compte Ridwell",
+            "de": "Ridwell-Konto",
+            "es": "Cuenta Ridwell"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Pickup status",
+            "fr": "Statut de la collecte",
+            "de": "Abholstatus",
+            "es": "Estado de la recogida"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Pickup date",
+            "fr": "Date de collecte",
+            "de": "Abholdatum",
+            "es": "Fecha de recogida"
+          }
+        }
+      ],
+      "label": {
+        "en": "Opt in to the next pickup",
+        "fr": "Participer à la prochaine collecte",
+        "de": "An nächster Abholung teilnehmen",
+        "es": "Participar en la próxima recogida"
+      },
+      "description": {
+        "en": "Confirm the next Ridwell pickup of an account.",
+        "fr": "Confirme la prochaine collecte Ridwell d’un compte.",
+        "de": "Bestätigt die nächste Ridwell-Abholung eines Kontos.",
+        "es": "Confirma la próxima recogida Ridwell de una cuenta."
+      }
+    },
+    {
+      "key": "opt_out_next_pickup",
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Ridwell account",
+            "fr": "Compte Ridwell",
+            "de": "Ridwell-Konto",
+            "es": "Cuenta Ridwell"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Pickup status",
+            "fr": "Statut de la collecte",
+            "de": "Abholstatus",
+            "es": "Estado de la recogida"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Pickup date",
+            "fr": "Date de collecte",
+            "de": "Abholdatum",
+            "es": "Fecha de recogida"
+          }
+        }
+      ],
+      "label": {
+        "en": "Skip the next pickup",
+        "fr": "Ignorer la prochaine collecte",
+        "de": "Nächste Abholung überspringen",
+        "es": "Omitir la próxima recogida"
+      },
+      "description": {
+        "en": "Skip the next Ridwell pickup of an account.",
+        "fr": "Ignore la prochaine collecte Ridwell d’un compte.",
+        "de": "Überspringt die nächste Ridwell-Abholung eines Kontos.",
+        "es": "Omite la próxima recogida Ridwell de una cuenta."
+      }
+    },
+    {
+      "key": "refresh_pickups",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Refresh pickups",
+        "fr": "Actualiser les collectes",
+        "de": "Abholungen aktualisieren",
+        "es": "Actualizar recogidas"
+      },
+      "description": {
+        "en": "Read Ridwell again now.",
+        "fr": "Relit Ridwell immédiatement.",
+        "de": "Liest Ridwell sofort erneut.",
+        "es": "Vuelve a leer Ridwell ahora."
+      },
+      "outputs": [
+        {
+          "key": "accounts",
+          "type": "number",
+          "label": {
+            "en": "Accounts found",
+            "fr": "Comptes trouvés",
+            "de": "Gefundene Konten",
+            "es": "Cuentas encontradas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "next_pickup",
+      "icon": "trash-2",
+      "action_timeout_seconds": 30,
+      "label": {
+        "en": "Next pickup",
+        "fr": "Prochaine collecte",
+        "de": "Nächste Abholung",
+        "es": "Próxima recogida"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Date, status and categories of the next Ridwell pickup.",
+        "fr": "Date, statut et catégories de la prochaine collecte Ridwell.",
+        "de": "Datum, Status und Kategorien der nächsten Ridwell-Abholung.",
+        "es": "Fecha, estado y categorías de la próxima recogida Ridwell."
+      }
     }
-  ]
+  ],
+  "countries": ["US"]
 }
