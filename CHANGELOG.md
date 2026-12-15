@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Ridwell integration, created from the Gladys JavaScript template.
+- First version of the Ridwell integration (Ridwell cloud, United States): one device per account with the days until, date, categories and status of the next pickup.
+- Scene triggers `new_pickup` and `pickup_tomorrow`, scene actions to opt in to / skip the next pickup and to refresh, and the `next_pickup` dashboard widget.
+- Configuration with the Ridwell email and password, a connection test button and a refresh interval.
+- Manifest and documentation in English, French, German and Spanish, and a Ridwell cover image.
+
+### Removed
+
+- The template's demo devices, Open-Meteo weather example, and their scene trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ridwell/commits/main
