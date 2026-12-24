@@ -8,8 +8,8 @@
     "de": "Ridwell-Abholungen für Recycling und Sonderabfall: Termine und Kategorien",
     "es": "Recogidas Ridwell de reciclaje y residuos especiales: fechas y categorías"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-ridwell:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/gboulvin/gladys-ridwell:1.1.1",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ridwell/main/cover.png",
   "categories": ["services"],
